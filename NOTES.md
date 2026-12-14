@@ -60,3 +60,8 @@ against the first occurrence's bytes still sitting in the buffer.
   + count + write) on a 22.7 MB / 3M-word corpus: 343–393 ms over 3 runs;
   the counting core itself measured ~145 ms/run in the variant benchmark
   above.
+- Entrypoint fix: the first submission was rejected because the snapshot had
+  no `main.ts` at the root (the bounty text names `main.mjs`, but the
+  deliverables/grader require `main.ts`). `main.ts` now sits at the root with
+  the identical byte-hash top-10 program (only type annotations added), so
+  `node main.ts` runs the same counter; `main.mjs` is kept unchanged.
